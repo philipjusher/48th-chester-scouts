@@ -1,0 +1,26 @@
+{{ with site.Data.site }}
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <h2>Contact us</h2>
+      <p>{{ site.Title }}</p>
+      {{ with .email }}<p><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+      {{ with .phone }}<p>{{ . }}</p>{{ end }}
+    </div>
+    {{ if or .facebook .instagram .x }}
+    <div>
+      <h2>Connect with us</h2>
+      <ul class="plain">
+        {{ with .facebook }}<li><a href="{{ . }}">Facebook</a></li>{{ end }}
+        {{ with .instagram }}<li><a href="{{ . }}">Instagram</a></li>{{ end }}
+        {{ with .x }}<li><a href="{{ . }}">X (Twitter)</a></li>{{ end }}
+      </ul>
+    </div>
+    {{ end }}
+    <div>
+      {{ with .charity_number }}<p>Registered charity number: {{ . }}</p>{{ end }}
+      <p>&copy; {{ now.Year }} {{ site.Title }}</p>
+    </div>
+  </div>
+</footer>
+{{ end }}

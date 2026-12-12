@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="block">
+  <div class="wrap">
+    <div class="prose"><h1>{{ .Title }}</h1>{{ .Content }}</div>
+    {{ partial "section-cards.html" . }}
+  </div>
+</section>
+{{ end }}

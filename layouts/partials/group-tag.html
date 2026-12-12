@@ -1,0 +1,1 @@
+{{ with .Params.group }}{{ if ne . "all" }}{{ with site.GetPage (printf "/sections/%s" .) }}<span class="tag">{{ .Title }}</span>{{ end }}{{ end }}{{ end }}

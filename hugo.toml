@@ -1,0 +1,65 @@
+# baseURL is overridden by the GitHub Actions workflow, so you don't need to edit it for GitHub Pages.
+baseURL = "https://example.github.io/48th-chester-scouts/"
+languageCode = "en-GB"
+title = "48th Chester Scout Group"
+timeZone = "Europe/London"
+# Needed so events dated in the future are published.
+buildFuture = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  description = "48th Chester Scout Group: Squirrels, Beavers, Cubs and Scouts in Chester."
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 1
+  [[menus.main]]
+    name = "Who We Are"
+    pageRef = "/who-we-are"
+    weight = 2
+  [[menus.main]]
+    name = "Sections"
+    identifier = "sections"
+    pageRef = "/sections"
+    weight = 3
+  [[menus.main]]
+    name = "Squirrels"
+    parent = "sections"
+    pageRef = "/sections/squirrels"
+    weight = 1
+  [[menus.main]]
+    name = "Beavers"
+    parent = "sections"
+    pageRef = "/sections/beavers"
+    weight = 2
+  [[menus.main]]
+    name = "Cubs"
+    parent = "sections"
+    pageRef = "/sections/cubs"
+    weight = 3
+  [[menus.main]]
+    name = "Scouts"
+    parent = "sections"
+    pageRef = "/sections/scouts"
+    weight = 4
+  [[menus.main]]
+    name = "Events"
+    pageRef = "/events"
+    weight = 4
+  [[menus.main]]
+    name = "News"
+    pageRef = "/news"
+    weight = 5
+  [[menus.main]]
+    name = "Volunteers"
+    pageRef = "/volunteers"
+    weight = 6
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 7

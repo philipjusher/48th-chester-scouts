@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{ $key := .File.ContentBaseName }}
+<div style="{{ printf "--accent:%s" (.Params.colour | default "#7413dc") | safeCSS }}">
+  <section class="band">
+    <div class="wrap bandrow">
+      {{ with .Params.logo }}<img src="{{ . | relURL }}" alt="">{{ end }}
+      <div>
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.age }}<p class="bandage">Ages {{ . }}</p>{{ end }}
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap two">
+      <div class="prose">
+        {{ .Content }}
+        {{ if or .Params.meeting_time .Params.meeting_place }}
+        <dl class="facts">
+          {{ with .Params.meeting_time }}<dt>When</dt><dd>{{ . }}</dd>{{ end }}
+          {{ with .Params.meeting_place }}<dt>Where</dt><dd>{{ . }}</dd>{{ end }}
+        </dl>
+        {{ end }}
+        <p><a class="button" href="{{ "contact/" | relURL }}">Ask about a place</a></p>
+      </div>
+      <div>
+        {{ $news := first 3 (where (where site.RegularPages "Section" "news") "Params.group" "in" (slice $key "all")).ByDate.Reverse }}
+        {{ $events := first 4 (where (where (where site.RegularPages "Section" "events") "Params.group" "in" (slice $key "all")) "Date" "ge" (now.AddDate 0 0 -1)).ByDate }}
+        <h2>Latest news</h2>
+        {{ with $news }}<ul class="plain posts">{{ range . }}{{ partial "news-row.html" . }}{{ end }}</ul>{{ else }}<p>No news yet.</p>{{ end }}
+        <h2>Coming up</h2>
+        {{ with $events }}<ul class="plain events">{{ range . }}{{ partial "event-row.html" . }}{{ end }}</ul>{{ else }}<p>No events are planned at the moment.</p>{{ end }}
+      </div>
+    </div>
+  </section>
+</div>
+{{ end }}

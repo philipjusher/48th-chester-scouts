@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{ $cutoff := now.AddDate 0 0 -1 }}
+{{ $upcoming := where .Pages "Date" "ge" $cutoff }}
+{{ $past := where .Pages "Date" "lt" $cutoff }}
+<section class="block">
+  <div class="wrap prose">
+    <h1>{{ .Title }}</h1>
+    <h2>Coming up</h2>
+    {{ with $upcoming.ByDate }}<ul class="plain events">{{ range . }}{{ partial "event-row.html" . }}{{ end }}</ul>{{ else }}<p>No events are planned at the moment.</p>{{ end }}
+    {{ with $past.ByDate.Reverse }}
+    <details class="past">
+      <summary>Past events</summary>
+      <ul class="plain events">{{ range . }}{{ partial "event-row.html" . }}{{ end }}</ul>
+    </details>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

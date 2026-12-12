@@ -1,0 +1,6 @@
+<li class="event">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Mon 2 Jan 2006" }}</time>
+  <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  <span class="detail">{{ with .Params.time }}{{ . }}{{ end }}{{ if and .Params.time .Params.location }}, {{ end }}{{ with .Params.location }}{{ . }}{{ end }}</span>
+  {{ partial "group-tag.html" . }}
+</li>

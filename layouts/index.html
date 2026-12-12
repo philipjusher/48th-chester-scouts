@@ -1,0 +1,39 @@
+{{ define "main" }}
+<section class="hero">
+  {{ with .Params.hero_image }}<img src="{{ . | relURL }}" alt="{{ $.Params.hero_alt }}" fetchpriority="high">{{ end }}
+  <div class="wrap">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap prose">{{ .Content }}</div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <h2>Our sections</h2>
+    {{ partial "section-cards.html" . }}
+  </div>
+</section>
+
+{{ $news := first 3 (where site.RegularPages "Section" "news").ByDate.Reverse }}
+{{ $events := first 4 (where (where site.RegularPages "Section" "events") "Date" "ge" (now.AddDate 0 0 -1)).ByDate }}
+<section class="block">
+  <div class="wrap two">
+    <div>
+      <h2>Latest news</h2>
+      {{ with $news }}<ul class="plain posts">{{ range . }}{{ partial "news-row.html" . }}{{ end }}</ul>
+      <p><a href="{{ "news/" | relURL }}">All news</a></p>
+      {{ else }}<p>No news yet.</p>{{ end }}
+    </div>
+    <div>
+      <h2>Coming up</h2>
+      {{ with $events }}<ul class="plain events">{{ range . }}{{ partial "event-row.html" . }}{{ end }}</ul>
+      <p><a href="{{ "events/" | relURL }}">All events</a></p>
+      {{ else }}<p>No events are planned at the moment.</p>{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="block">
+  <div class="wrap prose">
+    <h1>{{ .Title }}</h1>
+    {{ with .Pages.ByDate.Reverse }}<ul class="plain posts">{{ range . }}{{ partial "news-row.html" . }}{{ end }}</ul>{{ else }}<p>No news yet.</p>{{ end }}
+  </div>
+</section>
+{{ end }}

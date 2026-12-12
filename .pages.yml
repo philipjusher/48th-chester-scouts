@@ -1,0 +1,119 @@
+# Pages CMS configuration: https://pagescms.org
+media:
+  input: static/images
+  output: /images
+
+content:
+  - name: home
+    label: Home page
+    type: file
+    path: content/_index.md
+    fields:
+      - { name: title, label: Group name, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: hero_image, label: Hero photo, type: image }
+      - { name: hero_alt, label: Hero photo description (for screen readers), type: string }
+      - { name: body, label: Introduction, type: rich-text }
+
+  - name: who-we-are
+    label: Who We Are
+    type: file
+    path: content/who-we-are.md
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: body, label: Content, type: rich-text }
+
+  - name: volunteers
+    label: Volunteers
+    type: file
+    path: content/volunteers.md
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: body, label: Content, type: rich-text }
+
+  - name: contact
+    label: Contact page text
+    type: file
+    path: content/contact.md
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: body, label: Content, type: rich-text }
+
+  - name: sections
+    label: Sections (Squirrels, Beavers, Cubs, Scouts)
+    type: collection
+    path: content/sections
+    exclude: ["_index.md"]
+    view:
+      fields: [title, age]
+    fields:
+      - { name: title, label: Section name, type: string }
+      - { name: weight, label: Order on site (1 = first), type: number }
+      - { name: age, label: Age range, type: string, description: "e.g. 6 to 8" }
+      - { name: colour, label: Section colour (hex), type: string, description: "e.g. #006ddf" }
+      - { name: logo, label: Section logo, type: image }
+      - { name: summary, label: Short blurb (shown on cards), type: text }
+      - { name: meeting_time, label: When we meet, type: string }
+      - { name: meeting_place, label: Where we meet, type: string }
+      - { name: body, label: About this section, type: rich-text }
+
+  - name: news
+    label: News
+    type: collection
+    path: content/news
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, group]
+    fields:
+      - { name: title, label: Headline, type: string }
+      - { name: date, label: Date, type: date }
+      - name: group
+        label: Which section is this for?
+        type: select
+        options:
+          values:
+            - { value: all, label: Whole group }
+            - { value: squirrels, label: Squirrels }
+            - { value: beavers, label: Beavers }
+            - { value: cubs, label: Cubs }
+            - { value: scouts, label: Scouts }
+      - { name: body, label: Story, type: rich-text }
+
+  - name: events
+    label: Events
+    type: collection
+    path: content/events
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, group]
+    fields:
+      - { name: title, label: Event name, type: string }
+      - { name: date, label: Date, type: date }
+      - { name: time, label: Time, type: string, description: "e.g. 10am to 12 noon" }
+      - { name: location, label: Location, type: string }
+      - name: group
+        label: Who is it for?
+        type: select
+        options:
+          values:
+            - { value: all, label: Whole group }
+            - { value: squirrels, label: Squirrels }
+            - { value: beavers, label: Beavers }
+            - { value: cubs, label: Cubs }
+            - { value: scouts, label: Scouts }
+      - { name: body, label: Details, type: rich-text }
+
+  - name: site
+    label: Site settings (contact details, social links)
+    type: file
+    path: data/site.yml
+    format: yaml
+    fields:
+      - { name: logo, label: Group logo, type: image }
+      - { name: email, label: Contact email, type: string }
+      - { name: phone, label: Contact phone, type: string }
+      - { name: address, label: Address, type: text }
+      - { name: facebook, label: Facebook page URL, type: string }
+      - { name: instagram, label: Instagram URL, type: string }
+      - { name: x, label: X (Twitter) URL, type: string }
+      - { name: charity_number, label: Registered charity number, type: string }

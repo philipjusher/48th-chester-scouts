@@ -1,0 +1,10 @@
+<div class="cards">
+  {{ range (site.GetPage "/sections").Pages.ByWeight }}
+  <article class="card" style="{{ printf "--accent:%s" (.Params.colour | default "#7413dc") | safeCSS }}">
+    {{ with .Params.logo }}<img src="{{ . | relURL }}" alt="">{{ end }}
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Params.age }}<p class="age">Ages {{ . }}</p>{{ end }}
+    {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+  </article>
+  {{ end }}
+</div>

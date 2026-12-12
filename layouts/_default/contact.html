@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="block">
+  <div class="wrap prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{ with site.Data.site }}
+    <dl class="facts">
+      {{ with .email }}<dt>Email</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd>{{ end }}
+      {{ with .phone }}<dt>Phone</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with .address }}<dt>Address</dt><dd class="pre">{{ . }}</dd>{{ end }}
+    </dl>
+    {{ end }}
+  </div>
+</article>
+{{ end }}
